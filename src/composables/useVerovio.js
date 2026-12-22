@@ -7,6 +7,9 @@ const defaultOptions = {
     scale: 40,
     header: 'none',
     footer: 'none',
+    // Verovio keeps the options of the previous view mode unless they are reset.
+    breaks: 'auto',
+    adjustPageHeight: false,
 };
 
 export function useVerovio(props, templateRef, emit) {
