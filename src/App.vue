@@ -1,4 +1,5 @@
 <script setup>
+import { ref } from 'vue';
 import VerovioCanvasWrapper from './VerovioCanvasWrapper.vue';
 import createVerovioWorker from './verovio-worker.js?worker';
 const worker = createVerovioWorker();
@@ -53,6 +54,8 @@ const kernScore = `**kern	**kern	**kern
 8GJ	.	.
 *-	*-	*-`;
 
+const horizontal = ref(false);
+
 function moduleIsReady() {
     console.log('moduleIsReady');
 }
@@ -67,6 +70,7 @@ function scoreLoaded() {
 </script>
 
 <template>
-    <VerovioCanvasWrapper :worker="worker" lazy unload :lazy-delay="1000" url="https://raw.githubusercontent.com/WolfgangDrescher/lassus-geistliche-psalmen/master/kern/01-beatus-vir.krn" @module-is-ready="moduleIsReady" @score-is-ready="scoreIsReady" @score-loaded="scoreLoaded" />
-    <VerovioCanvasWrapper :worker="worker" lazy unload :lazy-delay="1000" :data="kernScore" @module-is-ready="moduleIsReady" @score-is-ready="scoreIsReady" @score-loaded="scoreLoaded" />
+    <button type="button" @click="horizontal = !horizontal">{{ horizontal ? 'Vertical' : 'Horizontal' }} view</button>
+    <VerovioCanvasWrapper :worker="worker" :view-mode="horizontal ? 'horizontal' : 'vertical'" lazy unload :lazy-delay="1000" url="https://raw.githubusercontent.com/WolfgangDrescher/lassus-geistliche-psalmen/master/kern/01-beatus-vir.krn" @module-is-ready="moduleIsReady" @score-is-ready="scoreIsReady" @score-loaded="scoreLoaded" />
+    <VerovioCanvasWrapper :worker="worker" :view-mode="horizontal ? 'horizontal' : 'vertical'" lazy unload :lazy-delay="1000" :data="kernScore" @module-is-ready="moduleIsReady" @score-is-ready="scoreIsReady" @score-loaded="scoreLoaded" />
 </template>
