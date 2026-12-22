@@ -31,15 +31,15 @@
     "format": "prettier --write src/"
   },
   "devDependencies": {
-    "@eslint/js": "^9.22.0",
+    "@eslint/js": "^10.0.1",
     "@vitejs/plugin-vue": "^6.0.4",
     "@vue/eslint-config-prettier": "^10.2.0",
-    "eslint": "^9.22.0",
-    "eslint-plugin-vue": "~10.7.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "~10.14.0",
     "globals": "^17.3.0",
-    "prettier": "3.8.1",
+    "prettier": "3.10.3",
     "verovio": "^6.0.1",
-    "vite": "^7.3.1",
+    "vite": "^8.4.5",
     "vue": "^3.5.13"
   },
   "peerDependencies": {
@@ -47,7 +47,7 @@
     "vue": "^3.5.13"
   },
   "dependencies": {
-    "@vueuse/core": "^14.2.1",
-    "uuid": "^13.0.0"
+    "@vueuse/core": "^15.0.0",
+    "uuid": "^14.0.0"
   }
 }
